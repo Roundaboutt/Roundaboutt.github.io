@@ -28,8 +28,8 @@
     <style>
         /* --- 核心 Markdown 样式对齐 --- */
         .prose h1 { font-size: 2.25rem !important; font-weight: 800 !important; margin-bottom: 2rem !important; text-indent: 0 !important; }
-        .prose h2 { font-size: 1.85rem !important; font-weight: 700 !important; margin-top: 2.5rem !important; margin-bottom: 1.25rem !important; border-left: 6px solid #6366f1; padding-left: 1rem; color: #111827; text-indent: 0 !important; }
-        .prose h3 { font-size: 1.5rem !important; font-weight: 600 !important; margin-top: 2rem !important; margin-bottom: 1rem !important; color: #1f2937; text-indent: 0 !important; }
+        .prose h2 { font-size: 1.85rem !important; font-weight: 700 !important; margin-top: 2.5rem !important; margin-bottom: 1.25rem !important; border-left: 6px solid #6366f1; padding-left: 1rem; color: #000; text-indent: 0 !important; }
+        .prose h3 { font-size: 1.5rem !important; font-weight: 600 !important; margin-top: 2rem !important; margin-bottom: 1rem !important; color: #000; text-indent: 0 !important; }
         
         /*字体颜色*/
         .prose.text-gray-600 {
@@ -37,8 +37,8 @@
         }     
 
         /* 段落与文本逻辑 */
-        .prose p { text-indent: 2em !important; margin-bottom: 1.25rem; color: #374151; line-height: 1.8; }
-        .prose strong { color: #111827; font-weight: 700; }
+        .prose p { text-indent: 2em !important; margin-bottom: 1.25rem; color: #000; line-height: 1.8; }
+        .prose strong { color: #000; font-weight: 700; }
         
         /* 强制重置非段落元素的缩进，防止布局崩溃 */
         .prose li p, .prose blockquote p, .prose th, .prose td { text-indent: 0 !important; }
@@ -50,21 +50,21 @@
         .prose li { margin-bottom: 0.5rem !important; }
 
         /* Markdown 表格布局修复 */
-        .prose table { display: block; width: max-content; min-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 2rem 0; color: #1f2937; }
+        .prose table { display: block; width: max-content; min-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 2rem 0; color: #000; }
         .prose th, .prose td { padding: 0.75rem 1rem; border: 1px solid #d1d5db; text-align: left; white-space: nowrap; }
-        .prose thead th { background: rgba(238, 242, 255, 0.9); color: #111827; font-weight: 700; }
+        .prose thead th { background: rgba(238, 242, 255, 0.9); color: #000; font-weight: 700; }
         .prose tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.45); }
         .prose tbody tr:hover { background: rgba(238, 242, 255, 0.65); }
 
         /* 代码块与引用美化 */
         .prose pre { background-color: #1a1b26 !important; border-radius: 1rem !important; padding: 1.5rem !important; border: 1px solid #2f334d !important; margin: 1.5rem 0 !important; overflow-x: auto; }
         .prose pre code { background: transparent !important; padding: 0 !important; color: #a9b1d6 !important; font-family: 'Fira Code', monospace !important; font-size: 0.95rem !important; text-indent: 0 !important; }
-        .prose blockquote { border-left: 4px solid #e5e7eb; font-style: italic; color: #6b7280; padding-left: 1.5rem; margin: 2rem 0; }
+        .prose blockquote { border-left: 4px solid #e5e7eb; font-style: italic; color: #000; padding-left: 1.5rem; margin: 2rem 0; }
 
         /* 玻璃拟态效果与目录定位 */
         .toc-container { position: sticky; top: 6rem; max-height: calc(100vh - 8rem); overflow-y: auto; }
-        .toc-link { color: #6b7280; font-size: 0.875rem; display: block; padding: 0.25rem 0; text-decoration: none; }
-        .is-active-link { color: #6366f1 !important; font-weight: 700; }
+        .toc-link { color: #000; font-size: 0.875rem; display: block; padding: 0.25rem 0; text-decoration: none; }
+        .is-active-link { color: #000 !important; font-weight: 700; }
 
         .glass-container {
             background: rgba(255, 255, 255, 0.06);
@@ -82,14 +82,14 @@
         }
     </style>
 </head>
-<body class="text-gray-800 antialiased min-h-screen">
+<body class="text-black antialiased min-h-screen">
     <nav class="glass-container border-b sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
             <a href="/" class="flex items-center gap-2 text-indigo-600 font-bold hover:text-indigo-800 transition-all">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                 返回观测站
             </a>
-            <div class="hidden md:block text-gray-400 text-xs font-mono uppercase tracking-widest">{{ page.title | truncate: 20 }}</div>
+            <div class="hidden md:block text-black text-xs font-mono uppercase tracking-widest">{{ page.title | truncate: 20 }}</div>
         </div>
     </nav>
 
@@ -104,10 +104,10 @@
                         </span>
                         {% endfor %}
                     </div>
-                    <h1 class="text-4xl md:text-5xl font-black text-gray-900 leading-[1.1] mb-8">
+                    <h1 class="text-4xl md:text-5xl font-black text-black leading-[1.1] mb-8">
                         {{ page.title }}
                     </h1>
-                    <div class="flex items-center gap-6 text-gray-400 text-sm font-medium border-y border-gray-100/50 py-4">
+                    <div class="flex items-center gap-6 text-black text-sm font-medium border-y border-gray-100/50 py-4">
                         <span class="flex items-center gap-2"> {{ page.date | date: "%Y-%m-%d" }}</span>
                         <span class="flex items-center gap-2"> {{ site.author }}</span>
                     </div>
@@ -118,7 +118,7 @@
                 </div>
 
                 <footer class="mt-20 pt-10 border-t border-gray-100">
-                    <h3 class="text-2xl font-bold text-gray-900 mb-10 flex items-center gap-3">
+                    <h3 class="text-2xl font-bold text-black mb-10 flex items-center gap-3">
                         <span class="w-8 h-8 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center text-sm">#</span>
                         研究讨论 / Discussions
                     </h3>
@@ -143,7 +143,7 @@
 
         <aside class="hidden lg:block lg:col-span-3">
             <div class="toc-container glass-container p-8 rounded-[2.5rem] shadow-xl">
-                <h3 class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                <h3 class="text-[10px] font-black text-black uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
                     <div class="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-pulse"></div>
                     目录导航 / TOC
                 </h3>
