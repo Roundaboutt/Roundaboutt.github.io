@@ -156,20 +156,26 @@
             top: 96px;
             max-height: calc(100vh - 130px);
             overflow-y: auto;
-            padding-right: 4px;
+            padding: 20px 22px 8px;
+            border-radius: 24px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            transition: background-color .25s ease, border-color .25s ease;
         }
         .about-side::-webkit-scrollbar { width: 6px; }
         .about-side::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
         .side-title {
-            margin: 0 0 18px;
-            font-size: .72rem;
+            margin: 0 0 6px;
+            font-size: .7rem;
             letter-spacing: .22em;
             text-transform: uppercase;
             color: var(--accent);
         }
-        .side-group { margin-bottom: 22px; }
+        .side-group { border-bottom: 1px solid var(--border); }
+        .side-group:last-child { border-bottom: 0; }
         .side-cat {
-            margin: 0 0 6px;
+            margin: 0;
             font-size: .8rem;
             letter-spacing: .16em;
             text-transform: uppercase;
@@ -182,7 +188,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
-            padding: 4px 0;
+            padding: 12px 0;
             border: 0;
             background: none;
             color: inherit;
@@ -193,16 +199,15 @@
         }
         .side-cat-btn svg { width: 12px; height: 12px; flex-shrink: 0; transition: transform .2s ease; }
         .side-group.is-open .side-cat-btn svg { transform: rotate(180deg); }
-        .side-posts { list-style: none; margin: 0; padding: 0; }
+        .side-posts { list-style: none; margin: 0; padding: 0 0 10px; }
         .side-posts[hidden] { display: none; }
         .side-posts li { margin: 0; }
         .side-posts a {
             display: block;
-            padding: 7px 0;
-            font-size: .92rem;
+            padding: 6px 0;
+            font-size: .9rem;
             line-height: 1.45;
             color: var(--text);
-            border-bottom: 1px solid var(--border);
             transition: color .2s ease, padding-left .2s ease;
         }
         .side-posts a:hover { color: var(--accent); padding-left: 6px; }
