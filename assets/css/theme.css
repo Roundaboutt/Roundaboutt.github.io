@@ -1,0 +1,146 @@
+/* 全站共用主题配置：亮色 / 暗色（首页、归档页、文章页共用同一份变量） */
+:root {
+    color-scheme: light;
+    --accent: #6d28d9;
+    --accent-soft: #ede9fe;
+    --text: #000000;
+    --text-soft: rgba(0, 0, 0, .62);
+    --muted: rgba(0, 0, 0, .45);
+    --border: rgba(0, 0, 0, .08);
+    --surface: #ffffff;
+    --surface-2: #faf9fe;
+    --page-bg: #f6f5fb;
+    --nav-bg: #ffffff;
+    --nav-border: rgba(0, 0, 0, .06);
+    --nav-text: rgba(0, 0, 0, .62);
+    --hero-overlay: linear-gradient(180deg, rgba(4, 10, 24, .34) 0%, rgba(4, 10, 24, .22) 45%, rgba(4, 10, 24, .42) 100%);
+    --shadow: 0 10px 30px rgba(0, 0, 0, .10);
+    --namepill-bg: rgba(255, 255, 255, .94);
+    --namepill-ink: #6d28d9;
+    --table-head-bg: rgba(238, 242, 255, .9);
+    --row-even: rgba(255, 255, 255, .45);
+    --row-hover: rgba(238, 242, 255, .65);
+    --code-bg: #1a1b26;
+    --code-border: #2f334d;
+    --code-text: #a9b1d6;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --accent: #a78bfa;
+    --accent-soft: rgba(167, 139, 250, .16);
+    --text: #e5e7eb;
+    --text-soft: rgba(229, 231, 235, .72);
+    --muted: rgba(229, 231, 235, .5);
+    --border: rgba(255, 255, 255, .1);
+    --surface: #111827;
+    --surface-2: #0f172a;
+    --page-bg: #0a0f1c;
+    --nav-bg: #111827;
+    --nav-border: rgba(255, 255, 255, .1);
+    --nav-text: rgba(229, 231, 235, .7);
+    --hero-overlay: linear-gradient(180deg, rgba(3, 7, 18, .5) 0%, rgba(3, 7, 18, .36) 45%, rgba(3, 7, 18, .58) 100%);
+    --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    --namepill-bg: #ede9fe;
+    --namepill-ink: #6d28d9;
+    --table-head-bg: rgba(167, 139, 250, .12);
+    --row-even: rgba(255, 255, 255, .03);
+    --row-hover: rgba(167, 139, 250, .08);
+    --code-bg: #0b1220;
+    --code-border: rgba(255, 255, 255, .12);
+    --code-text: #c7d2fe;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+/* ---------- 顶部导航（全站共用） ---------- */
+.site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 60;
+    padding: 20px 24px 0;
+    pointer-events: none;
+}
+.site-header-inner {
+    position: relative;
+    max-width: 1160px;
+    margin: 0 auto;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mini-avatar {
+    pointer-events: auto;
+    position: absolute;
+    left: 0; top: 0;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--surface);
+    box-shadow: var(--shadow);
+}
+.mini-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nav-pill {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 999px;
+    background: var(--nav-bg);
+    border: 1px solid var(--nav-border);
+    box-shadow: var(--shadow);
+    transition: background-color .25s ease, border-color .25s ease;
+}
+.nav-pill a {
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: .06em;
+    color: var(--nav-text);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: color .2s ease, background-color .2s ease;
+}
+.nav-pill a:hover { color: var(--accent); }
+.nav-pill a.is-active { background: var(--accent-soft); color: var(--accent); }
+
+.theme-toggle {
+    pointer-events: auto;
+    position: absolute;
+    right: 0; top: 0;
+    width: 44px; height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--nav-bg);
+    border: 1px solid var(--nav-border);
+    color: var(--nav-text);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: color .2s ease, transform .2s ease, background-color .25s ease, border-color .25s ease;
+}
+.theme-toggle:hover { color: var(--accent); transform: translateY(-1px); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+@media (max-width: 860px) {
+    .site-header { padding: 14px 16px 0; }
+    .mini-avatar { display: none; }
+    .nav-pill a { padding: 6px 13px; font-size: 12px; }
+    .theme-toggle { width: 40px; height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}

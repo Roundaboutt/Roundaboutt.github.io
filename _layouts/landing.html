@@ -6,19 +6,16 @@
     <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
     <meta name="description" content="{{ site.description }}">
     <link rel="icon" type="image/png" href="https://github.com/Roundaboutt.png">
+    {% include theme-head.html %}
+    <link rel="stylesheet" href="/assets/css/theme.css">
     <style>
         :root {
-            --purple: #6d28d9;
-            --ink: #000;
-            --paper: #ffffff;
             --serif: ui-serif, Georgia, Cambria, "Times New Roman", "Songti SC", serif;
         }
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
         body {
             margin: 0;
             min-height: 100vh;
-            color: var(--ink);
+            color: var(--text);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
             font-weight: 400;
             background-color: #0b1428;
@@ -32,49 +29,6 @@
         }
         a { color: inherit; text-decoration: none; }
 
-        /* ---------- 顶部导航 ---------- */
-        .site-header {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 60;
-            padding: 20px 24px 0;
-            pointer-events: none;
-        }
-        .site-header-inner {
-            position: relative;
-            max-width: 1160px; margin: 0 auto; min-height: 44px;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .mini-avatar {
-            pointer-events: auto;
-            position: absolute; left: 0; top: 0;
-            width: 44px; height: 44px;
-            border-radius: 50%; overflow: hidden;
-            border: 2px solid rgba(255, 255, 255, .82);
-            box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
-        }
-        .mini-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .nav-pill {
-            pointer-events: auto;
-            display: flex; align-items: center; gap: 4px;
-            padding: 6px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, .8);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, .9);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, .14);
-        }
-        .nav-pill a {
-            padding: 7px 16px;
-            border-radius: 999px;
-            font-size: 13px;
-            letter-spacing: .06em;
-            color: rgba(0, 0, 0, .62);
-            white-space: nowrap;
-            transition: color .2s ease, background .2s ease;
-        }
-        .nav-pill a:hover { color: var(--purple); }
-        .nav-pill a.is-active { background: #ede9fe; color: var(--purple); }
-
         /* ---------- Hero：透明首屏 ---------- */
         .hero {
             position: relative;
@@ -87,8 +41,9 @@
         .hero::before {
             content: "";
             position: absolute; inset: 0;
-            background: linear-gradient(180deg, rgba(4, 10, 24, .34) 0%, rgba(4, 10, 24, .22) 45%, rgba(4, 10, 24, .42) 100%);
+            background: var(--hero-overlay);
             pointer-events: none;
+            transition: background .3s ease;
         }
         .hero-inner {
             position: relative;
@@ -111,10 +66,11 @@
             display: inline-block;
             padding: .06em .5em .1em;
             border-radius: 999px;
-            background: rgba(255, 255, 255, .94);
-            color: var(--purple);
+            background: var(--namepill-bg);
+            color: var(--namepill-ink);
             text-shadow: none;
             box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+            transition: background-color .25s ease, color .25s ease;
         }
         .hero-sub {
             margin: 0;
@@ -130,11 +86,9 @@
             color: #fff; font-size: 16px;
             background: rgba(255, 255, 255, .14);
             border: 1px solid rgba(255, 255, 255, .38);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            transition: transform .2s ease, background .2s ease, color .2s ease;
+            transition: transform .2s ease, background-color .2s ease, color .2s ease;
         }
-        .icon-btn:hover { background: #fff; color: var(--purple); transform: translateY(-2px); }
+        .icon-btn:hover { background: #fff; color: #6d28d9; transform: translateY(-2px); }
         .icon-btn svg { width: 20px; height: 20px; }
         .hero-avatar { flex: 0 0 auto; }
         .hero-avatar img {
@@ -163,9 +117,9 @@
             color: #fff;
             background: rgba(255, 255, 255, .12);
             border: 1px solid rgba(255, 255, 255, .3);
-            transition: background .2s ease, color .2s ease;
+            transition: background-color .2s ease, color .2s ease;
         }
-        .scroll-hint:hover { background: #fff; color: var(--purple); }
+        .scroll-hint:hover { background: #fff; color: #6d28d9; }
         .scroll-hint svg { width: 16px; height: 16px; animation: hint-bounce 1.8s ease-in-out infinite; }
         @keyframes hint-bounce {
             0%, 100% { transform: translateY(0); }
@@ -176,80 +130,135 @@
         .paper {
             position: relative; z-index: 2;
             min-height: 100vh;
-            background: var(--paper);
+            background: var(--surface);
+            color: var(--text);
             border-radius: 36px 36px 0 0;
             margin-top: -44px;
             box-shadow: 0 -18px 60px rgba(0, 0, 0, .16);
+            transition: background-color .25s ease, color .25s ease;
         }
         .paper-inner {
-            max-width: 820px; margin: 0 auto;
-            padding: 92px 24px 72px;
+            max-width: 1180px; margin: 0 auto;
+            padding: 96px 24px 72px;
         }
         #about { scroll-margin-top: 90px; }
+
+        /* 关于我 + 右侧文章分类 */
+        .about-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 64px;
+            align-items: start;
+        }
+        .about-left { min-width: 0; max-width: 820px; }
+        .about-side {
+            position: sticky;
+            top: 96px;
+            max-height: calc(100vh - 130px);
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+        .about-side::-webkit-scrollbar { width: 6px; }
+        .about-side::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+        .side-title {
+            margin: 0 0 18px;
+            font-size: .72rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+        .side-group { margin-bottom: 22px; }
+        .side-cat {
+            margin: 0 0 6px;
+            font-size: .8rem;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font-weight: 400;
+            color: var(--accent);
+        }
+        .side-posts { list-style: none; margin: 0; padding: 0; }
+        .side-posts li { margin: 0; }
+        .side-posts a {
+            display: block;
+            padding: 7px 0;
+            font-size: .92rem;
+            line-height: 1.45;
+            color: var(--text);
+            border-bottom: 1px solid var(--border);
+            transition: color .2s ease, padding-left .2s ease;
+        }
+        .side-posts a:hover { color: var(--accent); padding-left: 6px; }
+
         .section-eyebrow {
             margin: 0 0 14px;
             font-size: .72rem;
             letter-spacing: .22em;
             text-transform: uppercase;
-            color: var(--purple);
+            color: var(--accent);
         }
         .paper-title {
             margin: 0 0 12px;
             font-size: clamp(1.7rem, 2.6vw, 2.2rem);
             font-weight: 400;
-            color: var(--purple);
+            color: var(--accent);
         }
-        .paper-lead { margin: 0 0 8px; color: rgba(0, 0, 0, .55); font-size: .95rem; }
+        .paper-lead { margin: 0 0 8px; color: var(--muted); font-size: .95rem; }
 
         /* ---------- 关于我（Markdown） ---------- */
-        .about-doc { color: #000; }
+        .about-doc { color: var(--text); }
         .about-doc > :first-child { margin-top: 0; }
         .about-doc p { margin: 0 0 1rem; line-height: 1.9; }
         .about-doc h1, .about-doc h2, .about-doc h3, .about-doc h4 {
             margin: 2.4rem 0 1rem;
             font-weight: 400;
             line-height: 1.3;
-            color: var(--purple);
+            color: var(--accent);
         }
         .about-doc h1 { font-size: 1.9rem; }
         .about-doc h2 { font-size: 1.5rem; }
         .about-doc h3 { font-size: 1.2rem; }
-        .about-doc strong, .about-doc b { font-weight: 400; color: #000; }
+        .about-doc strong, .about-doc b { font-weight: 400; color: var(--text); }
         .about-doc ul, .about-doc ol { margin: 1rem 0; padding-left: 1.5rem; }
         .about-doc li { margin: .45rem 0; line-height: 1.85; }
-        .about-doc li::marker { color: var(--purple); }
+        .about-doc li::marker { color: var(--accent); }
         .about-doc blockquote {
             margin: 2.2rem 0;
             padding: .2rem 0 .2rem 1.2rem;
-            border-left: 3px solid var(--purple);
+            border-left: 3px solid var(--accent);
             font-style: italic;
-            color: #000;
+            color: var(--text);
         }
-        .about-doc a { color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }
+        .about-doc a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
         .about-doc code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .92em; }
         .about-doc img { max-width: 100%; height: auto; }
 
-        .divider { height: 1px; border: 0; margin: 64px 0; background: rgba(0, 0, 0, .08); }
+        .divider {
+            max-width: 820px;
+            height: 1px; border: 0;
+            margin: 64px auto;
+            background: var(--border);
+        }
 
         /* ---------- 留言板 ---------- */
+        .guestbook { max-width: 820px; margin: 0 auto; }
         .guestbook-title {
             display: flex; align-items: center; gap: 12px;
             margin: 0 0 26px;
             font-size: 1.4rem; font-weight: 400;
-            color: var(--purple);
+            color: var(--accent);
         }
         .guestbook-title svg { width: 24px; height: 24px; flex-shrink: 0; }
         .guestbook iframe { max-width: 100%; }
 
         .paper-footer {
-            border-top: 1px solid rgba(0, 0, 0, .07);
+            border-top: 1px solid var(--border);
             padding: 26px 24px 40px;
             text-align: center;
-            color: rgba(0, 0, 0, .45);
+            color: var(--muted);
             font-size: .82rem;
             letter-spacing: .03em;
         }
-        .paper-footer a { color: var(--purple); }
+        .paper-footer a { color: var(--accent); }
 
         /* ---------- 文章归档页 ---------- */
         .paper-page {
@@ -259,6 +268,9 @@
             box-shadow: none;
             padding-top: 78px;
         }
+        .paper-page .paper-inner {
+            max-width: 860px;
+        }
         .archive-group { margin-top: 42px; }
         .archive-group-title {
             margin: 0 0 12px;
@@ -266,24 +278,27 @@
             letter-spacing: .18em;
             text-transform: uppercase;
             font-weight: 400;
-            color: var(--purple);
+            color: var(--accent);
         }
-        .archive-list { border-top: 1px solid rgba(0, 0, 0, .08); }
+        .archive-list { border-top: 1px solid var(--border); }
         .archive-item {
             display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
             padding: 15px 4px;
-            border-bottom: 1px solid rgba(0, 0, 0, .08);
+            border-bottom: 1px solid var(--border);
             transition: color .2s ease, padding-left .2s ease;
         }
-        .archive-item:hover { color: var(--purple); padding-left: 10px; }
+        .archive-item:hover { color: var(--accent); padding-left: 10px; }
         .archive-title { font-size: 1.02rem; }
-        .archive-date { flex-shrink: 0; font-size: .8rem; color: rgba(0, 0, 0, .42); font-variant-numeric: tabular-nums; }
+        .archive-date { flex-shrink: 0; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
         /* ---------- 响应式 ---------- */
+        @media (max-width: 960px) {
+            .about-layout { grid-template-columns: 1fr; gap: 48px; }
+            .about-side { position: static; max-height: none; overflow: visible; }
+            .about-left { max-width: none; }
+            .paper-inner { padding: 68px 20px 56px; }
+        }
         @media (max-width: 860px) {
-            .site-header { padding: 14px 16px 0; }
-            .mini-avatar { display: none; }
-            .nav-pill a { padding: 6px 13px; font-size: 12px; }
             .hero { padding: 100px 20px 96px; }
             .hero-inner { flex-direction: column; text-align: center; gap: 44px; }
             .hero-copy { flex: none; width: 100%; }
@@ -292,28 +307,15 @@
             .hero-avatar img { width: clamp(190px, 56vw, 250px); }
             .hero-footer { bottom: 54px; }
             .paper { border-radius: 28px 28px 0 0; margin-top: -32px; }
-            .paper-inner { padding: 68px 20px 56px; }
         }
         @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
             .scroll-hint svg { animation: none; }
         }
     </style>
 </head>
 <body>
-    <header class="site-header">
-        <div class="site-header-inner">
-            <a class="mini-avatar" href="/" aria-label="{{ site.title }}">
-                <img src="https://github.com/Roundaboutt.png" alt="">
-            </a>
-            <nav class="nav-pill" aria-label="主导航">
-                <a href="/" class="{% if page.nav == 'home' %}is-active{% endif %}">Home</a>
-                <a href="/#about">About</a>
-                <a href="/archives/" class="{% if page.nav == 'archives' %}is-active{% endif %}">Archives</a>
-            </nav>
-        </div>
-    </header>
-
+    {% include site-header.html active=page.nav %}
     {{ content }}
+    {% include theme-script.html %}
 </body>
 </html>

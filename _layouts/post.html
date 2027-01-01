@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: 'zh-CN' }}">
+<html lang="zh-CN">
 <head>
-    <link rel="icon" type="image/png" href="https://github.com/Roundaboutt.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title }} - {{ site.title }}</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>{{ page.title }} · {{ site.title }}</title>
+    <meta name="description" content="{{ site.description }}">
+    <link rel="icon" type="image/png" href="https://github.com/Roundaboutt.png">
+    {% include theme-head.html %}
+    <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/tokyo-night-dark.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.27.4/tocbot.css">
-    
+
     <script>
       window.MathJax = {
         tex: {
@@ -24,147 +25,290 @@
       };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    
+
     <style>
-        /* --- 核心 Markdown 样式对齐 --- */
-        .prose h1 { font-size: 2.25rem !important; font-weight: 800 !important; margin-bottom: 2rem !important; text-indent: 0 !important; }
-        .prose h2 { font-size: 1.85rem !important; font-weight: 700 !important; margin-top: 2.5rem !important; margin-bottom: 1.25rem !important; border-left: 6px solid #6366f1; padding-left: 1rem; color: #000; text-indent: 0 !important; }
-        .prose h3 { font-size: 1.5rem !important; font-weight: 600 !important; margin-top: 2rem !important; margin-bottom: 1rem !important; color: #000; text-indent: 0 !important; }
-        
-        /*字体颜色*/
-        .prose.text-gray-600 {
-            color: #1a1a1a !important; /* 极深灰，接近黑色 */
-        }     
-
-        /* 段落与文本逻辑 */
-        .prose p { text-indent: 2em !important; margin-bottom: 1.25rem; color: #000; line-height: 1.8; }
-        .prose strong { color: #000; font-weight: 700; }
-        
-        /* 强制重置非段落元素的缩进，防止布局崩溃 */
-        .prose li p, .prose blockquote p, .prose th, .prose td { text-indent: 0 !important; }
-        .prose h1, .prose h2, .prose h3, .prose h4, .prose pre, .prose img { text-indent: 0 !important; }
-
-        /* 列表样式修复 */
-        .prose ul { list-style-type: disc !important; padding-left: 1.5rem !important; margin-top: 1rem !important; margin-bottom: 1rem !important; }
-        .prose ol { list-style-type: decimal !important; padding-left: 1.5rem !important; }
-        .prose li { margin-bottom: 0.5rem !important; }
-
-        /* Markdown 表格布局修复 */
-        .prose table { display: block; width: max-content; min-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 2rem 0; color: #000; }
-        .prose th, .prose td { padding: 0.75rem 1rem; border: 1px solid #d1d5db; text-align: left; white-space: nowrap; }
-        .prose thead th { background: rgba(238, 242, 255, 0.9); color: #000; font-weight: 700; }
-        .prose tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.45); }
-        .prose tbody tr:hover { background: rgba(238, 242, 255, 0.65); }
-
-        /* 代码块与引用美化 */
-        .prose pre { background-color: #1a1b26 !important; border-radius: 1rem !important; padding: 1.5rem !important; border: 1px solid #2f334d !important; margin: 1.5rem 0 !important; overflow-x: auto; }
-        .prose pre code { background: transparent !important; padding: 0 !important; color: #a9b1d6 !important; font-family: 'Fira Code', monospace !important; font-size: 0.95rem !important; text-indent: 0 !important; }
-        .prose blockquote { border-left: 4px solid #e5e7eb; font-style: italic; color: #000; padding-left: 1.5rem; margin: 2rem 0; }
-
-        /* 玻璃拟态效果与目录定位 */
-        .toc-container { position: sticky; top: 6rem; max-height: calc(100vh - 8rem); overflow-y: auto; }
-        .toc-link { color: #000; font-size: 0.875rem; display: block; padding: 0.25rem 0; text-decoration: none; }
-        .is-active-link { color: #000 !important; font-weight: 700; }
-
-        .glass-container {
-            background: rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            border: 1.5px solid rgba(109, 40, 217, 0.65);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+        body.post-page {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--page-bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            font-weight: 400;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+            transition: background-color .25s ease, color .25s ease;
         }
 
-        body {
-            background-image: url('/background/7.png'); 
-            background-attachment: fixed;
-            background-size: cover;
-            background-position: center;
+        .post-shell {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 112px 24px 72px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .post-card {
+            min-width: 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 56px 64px;
+            box-shadow: var(--shadow);
+            transition: background-color .25s ease, border-color .25s ease;
+        }
+
+        .post-head { margin-bottom: 36px; }
+        .post-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+        .chip {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: .72rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+        .post-title {
+            margin: 0 0 18px;
+            font-size: clamp(2rem, 3.4vw, 2.8rem);
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -.01em;
+            color: var(--text);
+        }
+        .post-meta {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+            font-size: .88rem;
+        }
+
+        /* ---------- 文章正文 ---------- */
+        .prose { color: var(--text); line-height: 1.85; overflow-wrap: anywhere; }
+        .prose > :first-child { margin-top: 0; }
+        .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+            color: var(--text);
+            line-height: 1.3;
+            text-indent: 0;
+        }
+        .prose h1 { font-size: 2.05rem; font-weight: 700; margin: 2.2rem 0 1rem; }
+        .prose h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 2.4rem 0 1.1rem;
+            border-left: 5px solid var(--accent);
+            padding-left: 1rem;
+        }
+        .prose h3 { font-size: 1.35rem; font-weight: 600; margin: 2rem 0 1rem; }
+        .prose h4 { font-size: 1.15rem; font-weight: 600; margin: 1.6rem 0 .8rem; }
+        .prose p { margin: 0 0 1.15rem; line-height: 1.85; color: var(--text); text-indent: 2em; }
+        .prose strong { color: var(--text); font-weight: 700; }
+        .prose li p, .prose blockquote p, .prose th, .prose td { text-indent: 0; }
+
+        .prose ul, .prose ol { margin: 1rem 0; padding-left: 1.5rem; }
+        .prose ul { list-style-type: disc; }
+        .prose ol { list-style-type: decimal; }
+        .prose li { margin-bottom: .5rem; }
+
+        .prose table {
+            display: block;
+            width: max-content;
+            min-width: 100%;
+            overflow-x: auto;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            color: var(--text);
+        }
+        .prose th, .prose td {
+            padding: .75rem 1rem;
+            border: 1px solid var(--border);
+            text-align: left;
+            white-space: nowrap;
+        }
+        .prose thead th { background: var(--table-head-bg); color: var(--text); font-weight: 700; }
+        .prose tbody tr:nth-child(even) { background: var(--row-even); }
+        .prose tbody tr:hover { background: var(--row-hover); }
+
+        .prose pre {
+            background-color: var(--code-bg);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid var(--code-border);
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+        .prose pre code {
+            background: transparent !important;
+            padding: 0 !important;
+            color: var(--code-text) !important;
+            font-family: 'Fira Code', ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: .95rem;
+            text-indent: 0;
+        }
+        .prose :not(pre) > code {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: .35rem;
+            padding: .1rem .35rem;
+            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+            font-size: .9em;
+            color: var(--text);
+        }
+        .prose blockquote {
+            margin: 2rem 0;
+            padding: .2rem 0 .2rem 1.2rem;
+            border-left: 4px solid var(--accent);
+            color: var(--text-soft);
+            font-style: italic;
+        }
+        .prose blockquote p { color: inherit; }
+        .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+        .prose img { max-width: 100%; height: auto; }
+        .prose hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+        /* ---------- 讨论区 ---------- */
+        .post-foot {
+            margin-top: 64px;
+            padding-top: 36px;
+            border-top: 1px solid var(--border);
+        }
+        .discuss-title {
+            display: flex; align-items: center; gap: 12px;
+            margin: 0 0 26px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .discuss-title svg { width: 26px; height: 26px; color: var(--accent); flex-shrink: 0; }
+
+        /* ---------- 目录 ---------- */
+        .post-aside { position: sticky; top: 96px; }
+        .toc-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            max-height: calc(100vh - 130px);
+            overflow-y: auto;
+            transition: background-color .25s ease, border-color .25s ease;
+        }
+        .toc-title {
+            display: flex; align-items: center; gap: 8px;
+            margin: 0 0 16px;
+            font-size: .7rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--muted);
+        }
+        .toc-title::before {
+            content: "";
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+        .toc-link {
+            color: var(--text-soft);
+            font-size: .875rem;
+            display: block;
+            padding: .25rem 0;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+        .toc-link:hover { color: var(--accent); }
+        .is-active-link { color: var(--accent) !important; font-weight: 700; }
+
+        .page-footer {
+            border-top: 1px solid var(--border);
+            padding: 26px 24px 40px;
+            text-align: center;
+            color: var(--muted);
+            font-size: .82rem;
+            letter-spacing: .03em;
+        }
+        .page-footer a { color: var(--accent); }
+
+        @media (max-width: 1024px) {
+            .post-shell {
+                grid-template-columns: 1fr;
+                padding: 92px 16px 56px;
+            }
+            .post-aside { display: none; }
+            .post-card { padding: 34px 22px; border-radius: 22px; }
+            .post-title { font-size: clamp(1.7rem, 6vw, 2.2rem); }
+            .prose h2 { font-size: 1.45rem; }
+            .prose h3 { font-size: 1.2rem; }
+            .post-card { padding: 34px 22px; }
         }
     </style>
 </head>
-<body class="text-black antialiased min-h-screen">
-    <nav class="glass-container border-b sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="/" class="flex items-center gap-2 text-indigo-600 font-bold hover:text-indigo-800 transition-all">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-                返回观测站
-            </a>
-            <div class="hidden md:block text-black text-xs font-mono uppercase tracking-widest">{{ page.title | truncate: 20 }}</div>
-        </div>
-    </nav>
+<body class="post-page">
+    {% include site-header.html active='archives' %}
 
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 px-6 py-12">
-        <main class="lg:col-span-9">
-            <article class="glass-container p-8 md:p-16 rounded-[3rem] shadow-2xl">
-                <header class="mb-12">
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        {% for category in page.categories %}
-                        <span class="px-4 py-1 bg-indigo-600 text-white text-[10px] font-black rounded-full tracking-tighter uppercase shadow-lg shadow-indigo-200">
-                            # {{ category }}
-                        </span>
-                        {% endfor %}
-                    </div>
-                    <h1 class="text-4xl md:text-5xl font-black text-black leading-[1.1] mb-8">
-                        {{ page.title }}
-                    </h1>
-                    <div class="flex items-center gap-6 text-black text-sm font-medium border-y border-gray-100/50 py-4">
-                        <span class="flex items-center gap-2"> {{ page.date | date: "%Y-%m-%d" }}</span>
-                        <span class="flex items-center gap-2"> {{ site.author }}</span>
-                    </div>
-                </header>
-
-                <div class="prose prose-indigo prose-lg max-w-none js-toc-content tex2jax_process">
-                    {{ content }}
+    <main class="post-shell">
+        <article class="post-card">
+            <header class="post-head">
+                {% if page.categories %}
+                <div class="post-chips">
+                    {% for category in page.categories %}
+                    <span class="chip"># {{ category }}</span>
+                    {% endfor %}
                 </div>
+                {% endif %}
+                <h1 class="post-title">{{ page.title }}</h1>
+                <div class="post-meta">
+                    <span>{{ page.date | date: "%Y-%m-%d" }}</span>
+                    <span>{{ site.author }}</span>
+                </div>
+            </header>
 
-                <footer class="mt-20 pt-10 border-t border-gray-100">
-                    <h3 class="text-2xl font-bold text-black mb-10 flex items-center gap-3">
-                        <span class="w-8 h-8 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center text-sm">#</span>
-                        研究讨论 / Discussions
-                    </h3>
-                    <script src="https://giscus.app/client.js"
-                            data-repo="Roundaboutt/Roundaboutt.github.io"
-                            data-repo-id="R_kgDONpS1OA" 
-                            data-category="Announcements"
-                            data-category-id="DIC_kwDONpS1OM4CmO8V"
-                            data-mapping="pathname"
-                            data-strict="0"
-                            data-reactions-enabled="1"
-                            data-emit-metadata="0"
-                            data-input-position="top"
-                            data-theme="light"
-                            data-lang="zh-CN"
-                            crossorigin="anonymous"
-                            async>
-                    </script>
-                </footer>
-            </article>
-        </main>
+            <div class="prose js-toc-content tex2jax_process">
+                {{ content }}
+            </div>
 
-        <aside class="hidden lg:block lg:col-span-3">
-            <div class="toc-container glass-container p-8 rounded-[2.5rem] shadow-xl">
-                <h3 class="text-[10px] font-black text-black uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
-                    <div class="w-1.5 h-1.5 bg-indigo-500 rounded-full animate-pulse"></div>
-                    目录导航 / TOC
-                </h3>
+            <footer class="post-foot">
+                <h2 class="discuss-title">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+                    研究讨论 / Discussions
+                </h2>
+                {% include giscus.html mapping="pathname" %}
+            </footer>
+        </article>
+
+        <aside class="post-aside">
+            <div class="toc-card">
+                <h3 class="toc-title">目录导航 / TOC</h3>
                 <div class="js-toc"></div>
             </div>
         </aside>
-    </div>
+    </main>
+
+    <footer class="page-footer">© {{ site.time | date: "%Y" }} {{ site.author }} · <a href="/">回到首页</a></footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.27.4/tocbot.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script>
-        hljs.highlightAll();
-        tocbot.init({
-            tocSelector: '.js-toc',
-            contentSelector: '.js-toc-content',
-            headingSelector: 'h1, h2, h3',
-            hasInnerContainers: true,
-            scrollSmooth: true,
-            scrollSmoothOffset: -100,
-            headingsOffset: 100
-        });
+        if (window.hljs) { hljs.highlightAll(); }
+        if (window.tocbot) {
+            tocbot.init({
+                tocSelector: '.js-toc',
+                contentSelector: '.js-toc-content',
+                headingSelector: 'h1, h2, h3',
+                hasInnerContainers: true,
+                scrollSmooth: true,
+                scrollSmoothOffset: -100,
+                headingsOffset: 100
+            });
+        }
     </script>
+    {% include theme-script.html %}
 </body>
 </html>

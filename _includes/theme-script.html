@@ -1,0 +1,35 @@
+<script>
+    (function () {
+        var root = document.documentElement;
+        var key = 'layla-theme';
+
+        function syncGiscus(theme) {
+            var frames = document.querySelectorAll('iframe.giscus-frame');
+            for (var i = 0; i < frames.length; i++) {
+                try {
+                    frames[i].contentWindow.postMessage({ giscus: { setConfig: { theme: theme } } }, 'https://giscus.app');
+                } catch (e) { /* ignore */ }
+            }
+        }
+
+        function applyTheme(theme) {
+            root.setAttribute('data-theme', theme);
+            syncGiscus(theme);
+        }
+
+        var btn = document.getElementById('theme-toggle');
+        if (btn) {
+            btn.addEventListener('click', function () {
+                var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+                try { localStorage.setItem(key, next); } catch (e) { /* ignore */ }
+            });
+        }
+
+        window.addEventListener('storage', function (e) {
+            if (e.key === key && (e.newValue === 'dark' || e.newValue === 'light')) {
+                applyTheme(e.newValue);
+            }
+        });
+    })();
+</script>
