@@ -53,8 +53,13 @@ nav: home
                 {% for pair in cats %}
                 {% assign cat_name = pair[0] %}
                 <div class="side-group">
-                    <h3 class="side-cat"># {{ cat_name }}</h3>
-                    <ul class="side-posts">
+                    <h3 class="side-cat">
+                        <button type="button" class="side-cat-btn" aria-expanded="false">
+                            <span># {{ cat_name }}</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                    </h3>
+                    <ul class="side-posts" hidden>
                         {% for post in pair[1] %}
                         <li><a href="{{ post.url }}">{{ post.title }}</a></li>
                         {% endfor %}
@@ -76,3 +81,16 @@ nav: home
     </div>
     <footer class="paper-footer">© {{ site.time | date: "%Y" }} {{ site.author }} · <a href="#top">回到顶部</a></footer>
 </main>
+
+<script>
+    document.querySelectorAll('.side-cat-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var group = btn.closest('.side-group');
+            var list = group.querySelector('.side-posts');
+            var expanded = btn.getAttribute('aria-expanded') === 'true';
+            btn.setAttribute('aria-expanded', String(!expanded));
+            group.classList.toggle('is-open', !expanded);
+            if (list) { list.hidden = expanded; }
+        });
+    });
+</script>
