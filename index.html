@@ -1,200 +1,78 @@
 ---
-layout: default
+layout: landing
+nav: home
 ---
 
-<link rel="icon" type="image/png" href="https://github.com/Roundaboutt.png?v=1">
-<script src="https://cdn.tailwindcss.com"></script>
-
-<style>
-    .page-header, .site-footer { display: none !important; visibility: hidden !important; }
-    .main-content { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-
-    body {
-        background-image: url('background/7.png'); 
-        background-attachment: fixed;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        min-height: 100vh;
-    }
-
-    .glass-container {
-        background: rgba(255, 255, 255, 0.06);
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-        border: 1.5px solid rgba(109, 40, 217, 0.65);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-    }
-    
-    .prose ul {
-        list-style-type: disc !important;
-        padding-left: 1.5rem !important;
-        margin-bottom: 1.5rem !important;
-    }
-    .prose li { margin-bottom: 0.5rem !important; }    
-
-    article.prose p { text-indent: 2em; margin-bottom: 1.25rem; }
-    article.prose h1, article.prose h2, article.prose h3 { text-indent: 0; }
-
-    /* 首页非标题文字统一为黑色（h1/h2/h3 保留主题绿色） */
-    .main-content {
-        color: #000;
-    }
-    .main-content p,
-    .main-content li,
-    .main-content strong,
-    .main-content em,
-    .main-content a,
-    .main-content blockquote,
-    .main-content blockquote p {
-        color: #000 !important;
-    }
-
-    /* 标题由绿色改为紫色 */
-    .main-content h1,
-    .main-content h2,
-    .main-content h3,
-    .main-content h4,
-    .main-content h5,
-    .main-content h6 {
-        color: #6d28d9 !important;
-    }
-
-    /* 首页所有文字取消加粗 */
-    .main-content h1,
-    .main-content h2,
-    .main-content h3,
-    .main-content h4,
-    .main-content h5,
-    .main-content h6,
-    .main-content strong,
-    .main-content b,
-    .main-content .font-bold,
-    .main-content .font-black {
-        font-weight: 400 !important;
-    }
-
-    .social-link:hover {
-        transform: translateY(-2px);
-        transition: transform 0.2s ease;
-    }
-
-    /* 仅新增折叠交互必要的补丁样式 */
-    .category-content {
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.3s ease-out, opacity 0.3s ease-in;
-        opacity: 0;
-    }
-    .category-content.active {
-        max-height: 1000px;
-        opacity: 1;
-    }
-</style>
-
-<div class="min-h-screen pt-10 pb-10 px-4">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-4 gap-8">
-        
-        <main class="lg:col-span-3 space-y-8">
-            <div class="glass-container p-8 md:p-12 rounded-[2.5rem] shadow-2xl">
-                <div class="flex flex-col items-center text-center mb-12">
-                    <div class="w-32 h-32 rounded-full border-4 border-white shadow-lg overflow-hidden mb-4">
-                        <img src="https://github.com/Roundaboutt.png" alt="Avatar" class="w-full h-full object-cover">
-                    </div>
-                    <h1 class="text-4xl font-black text-gray-900 tracking-tighter">{{ site.author }}</h1>
-                    <div class="h-1 w-12 bg-indigo-500 my-4 rounded-full"></div>
-                    <p class="text-black italic">{{ site.description }}</p>
-                </div>
-
-                {% assign about_page = site.pages | where: "title", "关于我" | first %}
-                {% if about_page %}
-                    <article class="prose prose-indigo max-w-none text-black leading-relaxed border-t border-gray-100 pt-8 mb-10">
-                        {{ about_page.content | markdownify }}
-                    </article>
-                {% endif %}
-
-                <div class="border-t border-gray-100 pt-10">
-                    <h3 class="text-2xl font-black text-gray-900 mb-8 flex items-center gap-3">
-                        <svg class="w-7 h-7 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
-                        </svg>
-                        留言板 / Guestbook
-                    </h3>
-                    <script src="https://giscus.app/client.js"
-                            data-repo="Roundaboutt/Roundaboutt.github.io"
-                            data-repo-id="R_kgDONpS1OA" 
-                            data-category="Announcements"
-                            data-category-id="DIC_kwDONpS1OM4CmO8V"
-                            data-mapping="specific"
-                            data-term="Guestbook"
-                            data-strict="0"
-                            data-reactions-enabled="1"
-                            data-emit-metadata="0"
-                            data-input-position="top"
-                            data-theme="light"
-                            data-lang="zh-CN"
-                            crossorigin="anonymous"
-                            async>
-                    </script>
-                </div>
+<section class="hero" id="top">
+    <div class="hero-inner">
+        <div class="hero-copy">
+            <h1 class="hero-title">
+                <span>Hi there, I'm</span>
+                <span class="name-pill">{{ site.author }}</span>
+                <span aria-hidden="true">👋</span>
+            </h1>
+            <p class="hero-sub">{{ site.description }}</p>
+            <div class="hero-social">
+                <a class="icon-btn" href="https://www.zhihu.com/people/zhao-wen-dao-10-12" target="_blank" rel="noopener" aria-label="知乎主页" title="知乎主页">
+                    <span>知</span>
+                </a>
+                <a class="icon-btn" href="https://github.com/Roundaboutt" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+                    <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </a>
+                <a class="icon-btn" href="mailto:jscroundabout@gmail.com" aria-label="发送邮件" title="发送邮件">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                </a>
             </div>
-        </main>
-
-        <aside class="lg:col-span-1 space-y-6">
-            <div class="glass-container p-6 rounded-[2rem] shadow-xl">
-                <h3 class="text-xs font-black text-gray-400 uppercase tracking-widest mb-4 text-center">社交 / SOCIAL</h3>
-                <div class="flex flex-col gap-3">
-                    <a href="https://www.zhihu.com/people/zhao-wen-dao-10-12" target="_blank" class="social-link flex items-center gap-3 px-4 py-2 bg-white/50 rounded-xl text-sm text-black transition-all">
-                        <span class="font-bold text-black">知</span>
-                        <span>知乎主页</span>
-                    </a>
-                    <a href="https://github.com/Roundaboutt" target="_blank" class="social-link flex items-center gap-3 px-4 py-2 bg-white/50 rounded-xl text-sm text-black transition-all">
-                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                        <span>GitHub</span>
-                    </a>
-                    <a href="mailto:jscroundabout@gmail.com" class="social-link flex items-center gap-3 px-4 py-2 bg-white/50 rounded-xl text-sm text-black transition-all">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        <span>发送邮件</span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="glass-container p-6 rounded-[2rem] shadow-xl sticky top-10">
-                <h3 class="text-xs font-black text-gray-400 uppercase tracking-widest mb-6 text-center">文章索引 / BLOG</h3>
-                <nav class="flex flex-col gap-2">
-                    {% for category in site.categories %}
-                    <div class="category-group border-b border-gray-100/50 last:border-0 pb-2">
-                        <button onclick="toggleCategory('{{ category | first }}')" 
-                                class="w-full flex justify-between items-center py-2 px-3 hover:bg-indigo-50/50 rounded-xl transition-all group">
-                            <span class="text-xs font-bold text-black tracking-widest uppercase"># {{ category | first }}</span>
-                            <svg id="icon-{{ category | first }}" class="w-3 h-3 text-black transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </button>
-                        
-                        <div id="content-{{ category | first }}" class="category-content">
-                            <div class="flex flex-col gap-2 py-3 px-3 border-t border-indigo-50/50 mt-1">
-                                {% for post in category.last %}
-                                <a href="{{ post.url }}" class="text-sm text-black transition-all flex items-start group">
-                                    <span class="mr-2">•</span>
-                                    <span class="line-clamp-1">{{ post.title }}</span>
-                                </a>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </nav>
-            </div>
-        </aside>
+        </div>
+        <div class="hero-avatar">
+            <img src="https://github.com/Roundaboutt.png" alt="{{ site.author }}">
+        </div>
     </div>
-</div>
+    <div class="hero-footer">
+        <span>El Psy Congroo</span>
+        <a class="scroll-hint" href="#about" aria-label="向下滚动">
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+    </div>
+</section>
 
-<script>
-    function toggleCategory(categoryId) {
-        const content = document.getElementById('content-' + categoryId);
-        const icon = document.getElementById('icon-' + categoryId);
-        content.classList.toggle('active');
-        icon.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
-    }
-</script>
+<main class="paper">
+    <div class="paper-inner">
+        <section id="about">
+            <p class="section-eyebrow">About</p>
+            <h2 class="paper-title">自我介绍</h2>
+            {% assign about_page = site.pages | where: "title", "关于我" | first %}
+            {% if about_page %}
+            <article class="about-doc">
+                {{ about_page.content | markdownify }}
+            </article>
+            {% endif %}
+        </section>
+
+        <hr class="divider">
+
+        <section class="guestbook" id="comments">
+            <h2 class="guestbook-title">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+                留言板 / Guestbook
+            </h2>
+            <script src="https://giscus.app/client.js"
+                    data-repo="Roundaboutt/Roundaboutt.github.io"
+                    data-repo-id="R_kgDONpS1OA"
+                    data-category="Announcements"
+                    data-category-id="DIC_kwDONpS1OM4CmO8V"
+                    data-mapping="specific"
+                    data-term="Guestbook"
+                    data-strict="0"
+                    data-reactions-enabled="1"
+                    data-emit-metadata="0"
+                    data-input-position="top"
+                    data-theme="light"
+                    data-lang="zh-CN"
+                    crossorigin="anonymous"
+                    async>
+            </script>
+        </section>
+    </div>
+    <footer class="paper-footer">© {{ site.time | date: "%Y" }} {{ site.author }} · <a href="#top">回到顶部</a></footer>
+</main>

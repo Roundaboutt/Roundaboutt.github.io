@@ -1,0 +1,32 @@
+---
+layout: landing
+nav: archives
+title: 文章
+permalink: /archives/
+---
+
+<main class="paper paper-page">
+    <div class="paper-inner">
+        <p class="section-eyebrow">Archives</p>
+        <h1 class="paper-title">文章</h1>
+        <p class="paper-lead">共 {{ site.posts | size }} 篇 · 按分类整理</p>
+
+        {% assign cats = site.categories | sort %}
+        {% for pair in cats %}
+        {% assign cat_name = pair[0] %}
+        {% assign cat_posts = pair[1] %}
+        <section class="archive-group">
+            <h2 class="archive-group-title"># {{ cat_name }}</h2>
+            <div class="archive-list">
+                {% for post in cat_posts %}
+                <a class="archive-item" href="{{ post.url }}">
+                    <span class="archive-title">{{ post.title }}</span>
+                    <span class="archive-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+    </div>
+    <footer class="paper-footer">© {{ site.time | date: "%Y" }} {{ site.author }} · <a href="/">回到首页</a></footer>
+</main>
