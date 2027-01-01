@@ -7,11 +7,11 @@ nav: home
     <div class="hero-inner">
         <div class="hero-copy">
             <h1 class="hero-title">
-                <span>Hi there, I'm</span>
+                <span>I'm</span>
                 <span class="name-pill">{{ site.author }}</span>
                 <span aria-hidden="true">👋</span>
             </h1>
-            <p class="hero-sub">{{ site.description }}</p>
+            <p class="hero-sub">“Layla”源自于著名蓝调吉他手Eric Clapton的代表作《Layla》</p>
             <div class="hero-social">
                 <a class="icon-btn" href="https://www.zhihu.com/people/zhao-wen-dao-10-12" target="_blank" rel="noopener" aria-label="知乎主页" title="知乎主页">
                     <span>知</span>
@@ -39,14 +39,13 @@ nav: home
 <main class="paper">
     <div class="paper-inner">
         <section id="about">
-            <p class="section-eyebrow">About</p>
-            <h2 class="paper-title">自我介绍</h2>
-            {% assign about_page = site.pages | where: "title", "关于我" | first %}
-            {% if about_page %}
+            {% for p in site.pages %}
+            {% if p.url == "/about/" %}
             <article class="about-doc">
-                {{ about_page.content | markdownify }}
+                {{ p.content | markdownify }}
             </article>
             {% endif %}
+            {% endfor %}
         </section>
 
         <hr class="divider">

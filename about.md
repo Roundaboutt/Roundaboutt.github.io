@@ -4,12 +4,6 @@ title: "关于我"
 permalink: /about/
 ---
 
-
-
-**"Layla"**源自于著名蓝调吉他手Eric Clapton的代表作《Layla》
-
-
-
 ## About me:
 -   电子信息硕士在读
 -   专业兴趣领域：高性能计算、LLM推理、量化部署、通信库学习中...
